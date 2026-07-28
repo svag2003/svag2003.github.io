@@ -81,6 +81,11 @@
   .card p{font-size:14.6px;color:var(--muted)} .card p b{color:var(--text)}
   .shot{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:4px 0}
   .shot img{width:100%;height:auto}
+  .art{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:4px 0;background:linear-gradient(160deg,var(--bg2),var(--panel2))}
+  .art svg{width:100%;height:auto;display:block}
+  .art .ln{stroke:var(--line)} .art .mut{fill:var(--muted)} .art .txt{fill:var(--text)}
+  .art text{font:700 13px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+  .art text.m{font:600 11px ui-monospace,SFMono-Regular,Menlo,monospace}
   .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
   .chip{font-size:12px;padding:3px 10px;border-radius:99px;background:var(--bg2);border:1px solid var(--line);color:var(--muted)}
   .cta{font-size:14px;font-weight:650}
@@ -164,6 +169,27 @@
     <div class="split">
       <div class="card rv">
         <div class="head"><span class="ico">🛡️</span><h3>Production Agent Evaluation &amp; Red-Teaming — State Farm</h3><span class="spacer"><span class="cat prod">in production</span><span class="cat agents">agents</span></span></div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 1120 190">
+          <g transform="translate(140,26)">
+            <path d="M60 0 L120 22 L120 74 Q120 118 60 140 Q0 118 0 74 L0 22 Z" style="fill:color-mix(in srgb,var(--c) 14%,var(--panel));stroke:var(--c);stroke-width:2"/>
+            <path d="M36 68 L54 88 L88 46" style="fill:none;stroke:var(--c);stroke-width:7;stroke-linecap:round;stroke-linejoin:round"/>
+          </g>
+          <g transform="translate(420,152)">
+            <path d="M0 0 A118 118 0 0 1 236 0" style="fill:none;stroke:var(--line);stroke-width:15"/>
+            <path d="M0 0 A118 118 0 0 1 232 -28" style="fill:none;stroke:var(--b);stroke-width:15;stroke-linecap:round"/>
+            <text x="86" y="-38" style="font-size:34px;font-weight:850;fill:var(--b)">98%</text>
+            <text class="m mut" x="52" y="-8">release gate</text>
+          </g>
+          <g transform="translate(760,44)">
+            <text class="m mut" x="0" y="0">5,000+ adversarial cases</text>
+            <g style="fill:var(--b);opacity:.85">
+              <rect x="0" y="14" width="10" height="30" rx="3"/><rect x="16" y="8" width="10" height="36" rx="3"/><rect x="32" y="20" width="10" height="24" rx="3"/><rect x="48" y="4" width="10" height="40" rx="3"/><rect x="64" y="16" width="10" height="28" rx="3"/><rect x="80" y="10" width="10" height="34" rx="3"/><rect x="96" y="22" width="10" height="22" rx="3"/>
+            </g>
+            <g style="fill:var(--d)"><rect x="112" y="26" width="10" height="18" rx="3"/><rect x="128" y="30" width="10" height="14" rx="3"/></g>
+            <text class="m mut" x="0" y="70">pen-test · red-team · LLM-as-judge</text>
+            <text class="m" x="0" y="94" style="fill:var(--c)">fail the gate → no release</text>
+          </g>
+        </svg></div>
         <p>Architected the <b>pre-deployment evaluation and red-teaming pipeline</b> (promptfoo on AWS Lambda) gating releases of a conversational auto-insurance quoting agent on Amazon Bedrock AgentCore — <b>LLM-as-a-judge via Claude Sonnet 4.6</b>, adversarial suites paired with Bedrock Guardrails.</p>
         <p>Drove the agent to <b>98% across 5,000+ unique adversarial cases</b> — the release bar. It's live, quoting real customers end-to-end. Also built the RAG layer (Bedrock KB · Titan v2 · OpenSearch Serverless) and wired the production quote API in as <b>MCP tools via AgentCore Gateway</b>, plus eval-analytics ML that diagnoses exactly what regressed between runs.</p>
         <div class="chips"><span class="chip">Bedrock AgentCore</span><span class="chip">promptfoo</span><span class="chip">LLM-as-a-Judge</span><span class="chip">red-teaming</span><span class="chip">MCP</span><span class="chip">Strands</span></div>
@@ -233,6 +259,24 @@
     <div class="cards">
       <div class="card rv">
         <div class="head"><span class="ico">🧟</span><h3>Zeta Force — co-op horror FPS</h3><span class="spacer"><span class="cat game">game · v0.5</span></span></div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 1120 250">
+          <circle cx="880" cy="86" r="62" style="fill:var(--d);opacity:.28"/>
+          <circle cx="880" cy="86" r="46" style="fill:var(--d);opacity:.35"/>
+          <path d="M0 168 L70 168 L86 128 L120 150 L150 96 L172 150 L230 150 L252 118 L286 160 L360 160 L392 106 L410 132 L448 132 L470 84 L500 148 L560 148 L600 170 L680 170 L710 128 L760 156 L830 156 L860 112 L900 160 L980 160 L1010 136 L1060 168 L1120 168 L1120 250 L0 250 Z" style="fill:var(--bg);opacity:.85"/>
+          <g style="stroke:var(--d);stroke-width:7;stroke-linecap:round;opacity:.8">
+            <line x1="118" y1="34" x2="196" y2="150"/><line x1="152" y1="26" x2="230" y2="142"/><line x1="188" y1="22" x2="264" y2="136"/>
+          </g>
+          <g transform="translate(392,196)">
+            <rect x="0" y="0" width="336" height="34" rx="9" style="fill:var(--panel);stroke:var(--line)"/>
+            <text class="m mut" x="14" y="22">BODY 500</text>
+            <rect x="96" y="9" width="38" height="16" rx="8" style="fill:var(--b);opacity:.85"/>
+            <rect x="140" y="9" width="38" height="16" rx="8" style="fill:var(--b);opacity:.85"/>
+            <rect x="184" y="9" width="38" height="16" rx="8" style="fill:var(--b);opacity:.85"/>
+            <rect x="228" y="9" width="38" height="16" rx="8" style="fill:none;stroke:var(--d);stroke-dasharray:5 4"/>
+            <text class="m" x="278" y="22" style="fill:var(--d)">−1 ARM</text>
+          </g>
+          <text class="m mut" x="24" y="234">no health bar · lose limbs · eat to regrow</text>
+        </svg></div>
         <div class="shot"><img src="assets/zeta.jpg" alt="Zeta Force asset-requisition catalog — every owned asset photographed, with a manifest builder" loading="lazy" width="1120" height="787"></div>
         <p><b>"You are the monster they send after monsters."</b> A solo-built Godot 4 FPS where you play a conscious zombie with no health bar — a 500-point body pool where damage costs <b>limbs</b> (lost legs = crawl, lost arms = sidearm-only) and you <b>eat what you kill to regrow</b>. Ready-or-Not-style discrete magazines, six guns with hand-placed attachment anchors and zeroed optics, pack-AI wolves that read your aim. Above: the in-repo <b>asset-requisition catalog</b> — 1,700+ owned assets, each photographed, with a manifest builder for map work.</p>
         <p>The unusual part: <b>146 headless unit tests pin the game's feel</b> — the whole rulebook runs without an engine, an executable design doc. Active weekly; 2-player Steam co-op is the 1.0 target.</p>
@@ -257,24 +301,103 @@
 
       <div class="card rv">
         <div class="head"><span class="ico">💪</span><h3>GymBud — agentic fitness app</h3><span class="spacer"><span class="cat app">iOS · pre-launch</span></span></div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 1120 250">
+          <g transform="translate(96,64)" style="opacity:.9">
+            <rect x="0" y="42" width="26" height="76" rx="8" style="fill:var(--b)"/>
+            <rect x="34" y="26" width="26" height="108" rx="8" style="fill:var(--b)"/>
+            <rect x="66" y="72" width="212" height="16" rx="8" style="fill:var(--muted)"/>
+            <rect x="284" y="26" width="26" height="108" rx="8" style="fill:var(--b)"/>
+            <rect x="318" y="42" width="26" height="76" rx="8" style="fill:var(--b)"/>
+          </g>
+          <g transform="translate(560,44)">
+            <rect x="0" y="0" width="424" height="52" rx="16" style="fill:var(--panel);stroke:var(--line)"/>
+            <text class="txt" x="20" y="32">"log a chicken sandwich ~500 cal…"</text>
+            <rect x="60" y="72" width="364" height="52" rx="16" style="fill:color-mix(in srgb,var(--b) 18%,var(--panel));stroke:var(--line)"/>
+            <text class="txt" x="80" y="104">✓ logged · bench 185×5 added</text>
+          </g>
+          <g transform="translate(560,168)" style="stroke:var(--b);stroke-width:3;fill:none;opacity:.8">
+            <polyline points="0,44 60,36 120,40 180,24 240,28 300,10 360,16 420,2"/>
+          </g>
+          <text class="m mut" x="96" y="216">one chat bar · every action · zero-logging value from day one</text>
+        </svg></div>
         <p>A fitness app where <b>chat is the primary input</b>: "log a chicken sandwich ~500 cal and add bench 185×5 to today" executes both in one agent round-trip. Zero-logging value from day one — a cron Lambda pre-generates each day's workout from your equipment and schedule; meals log by photo via vision models. Full dev + prod AWS stacks, CI/CD, E2E tests; TestFlight-bound.</p>
         <div class="chips"><span class="chip">React Native / Expo</span><span class="chip">serverless AWS</span><span class="chip">agent tool-calling</span><span class="chip">vision</span></div>
       </div>
 
       <div class="card rv">
         <div class="head"><span class="ico">🦅</span><h3>Falcon — interview integrity copilot</h3><span class="spacer"><span class="cat app">POC</span></span></div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 1120 250">
+          <g style="fill:none;stroke:var(--a);opacity:.5">
+            <circle cx="300" cy="125" r="44" style="stroke-width:2"/>
+            <circle cx="300" cy="125" r="78" style="stroke-width:1.6"/>
+            <circle cx="300" cy="125" r="112" style="stroke-width:1.2"/>
+          </g>
+          <path d="M300 125 L392 52 A116 116 0 0 1 412 106 Z" style="fill:var(--a);opacity:.22"/>
+          <circle cx="300" cy="125" r="7" style="fill:var(--a)"/>
+          <circle cx="356" cy="88" r="6" style="fill:var(--d)"/>
+          <text class="m" x="372" y="80" style="fill:var(--d)">signal ×2 corroborated</text>
+          <g transform="translate(600,54)">
+            <rect x="0" y="0" width="150" height="34" rx="9" style="fill:var(--panel);stroke:var(--line)"/><text class="m mut" x="14" y="22">paste burst</text>
+            <rect x="166" y="0" width="150" height="34" rx="9" style="fill:var(--panel);stroke:var(--line)"/><text class="m mut" x="180" y="22">gaze cadence</text>
+            <rect x="332" y="0" width="150" height="34" rx="9" style="fill:var(--panel);stroke:var(--a)"/><text class="m txt" x="346" y="22">probe: "why O(n)?"</text>
+            <rect x="80" y="58" width="316" height="40" rx="10" style="fill:color-mix(in srgb,var(--a) 14%,var(--panel));stroke:var(--line)"/>
+            <text class="txt" x="98" y="83">evidence ranked → human judges. never auto-reject.</text>
+          </g>
+          <text class="m mut" x="600" y="216">probe understanding — the one signal an overlay can't fake</text>
+        </svg></div>
         <p>Counters stealth AI cheating in live technical interviews — not by fingerprinting software, but with an <b>Active Probing Engine</b> that interrogates the candidate's real-time understanding: the one signal an overlay can't fake. Precision-first (2+ corroborating signals per flag, never an auto-verdict), across a 7-package TypeScript + Rust monorepo that demos fully offline.</p>
         <div class="chips"><span class="chip">Next.js · LiveKit</span><span class="chip">Deepgram STT</span><span class="chip">event-sourced</span><span class="chip">Rust/Tauri</span></div>
       </div>
 
       <div class="card rv">
         <div class="head"><span class="ico">🤝</span><h3>Agent Marketplace — agent-to-agent commerce</h3><span class="spacer"><span class="cat agents">early</span></span></div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 1120 250">
+          <rect x="80" y="72" width="200" height="70" rx="14" style="fill:var(--panel);stroke:var(--a)"/>
+          <text class="txt" x="120" y="102">buyer agent</text><text class="m mut" x="120" y="124">discover · invoke</text>
+          <rect x="840" y="72" width="200" height="70" rx="14" style="fill:var(--panel);stroke:var(--b)"/>
+          <text class="txt" x="880" y="102">seller agent</text><text class="m mut" x="880" y="124">lists capability</text>
+          <line x1="280" y1="94" x2="838" y2="94" style="stroke:var(--dim);stroke-width:1.6;stroke-dasharray:7 6"/>
+          <text class="m mut" x="500" y="84">invoke per-call →</text>
+          <line x1="838" y1="122" x2="282" y2="122" style="stroke:var(--dim);stroke-width:1.6;stroke-dasharray:7 6"/>
+          <text class="m mut" x="512" y="142">← result</text>
+          <g transform="translate(516,150)">
+            <circle cx="44" cy="44" r="34" style="fill:color-mix(in srgb,var(--c) 24%,var(--panel));stroke:var(--c);stroke-width:2"/>
+            <text x="30" y="52" style="fill:var(--c);font-weight:800;font-size:15px">USDC</text>
+          </g>
+          <rect x="440" y="176" width="66" height="40" rx="10" style="fill:var(--panel);stroke:var(--c)"/>
+          <text x="456" y="202" style="font-size:18px">🔒</text>
+          <text class="m mut" x="620" y="202">escrow on Base · settle on completion</text>
+        </svg></div>
         <p>A settlement layer where <b>agents pay agents</b>: sellers list capabilities, buyers discover and invoke per-call, settled in <b>USDC on Base through a custom escrow contract</b> (Foundry-tested against chain forks). One-command local devloop: fork Base, seed test USDC by writing the ERC-20 storage slot, deploy escrow — zero gas, zero waiting.</p>
         <div class="chips"><span class="chip">Solidity / Foundry</span><span class="chip">USDC · Base</span><span class="chip">x402-style protocol</span><span class="chip">Python SDKs</span></div>
       </div>
 
       <div class="card rv">
         <div class="head"><span class="ico">📄</span><h3>Resume platform — this job hunt, industrialized</h3><span class="spacer"><span class="cat agents">agents</span></span></div>
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 1120 250">
+          <g transform="translate(120,30)">
+            <rect x="0" y="0" width="150" height="190" rx="10" style="fill:var(--panel);stroke:var(--line)"/>
+            <rect x="16" y="18" width="86" height="10" rx="5" style="fill:var(--e);opacity:.9"/>
+            <rect x="16" y="40" width="118" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <rect x="16" y="54" width="118" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <rect x="16" y="68" width="92" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <rect x="16" y="92" width="70" height="8" rx="4" style="fill:var(--e);opacity:.7"/>
+            <rect x="16" y="108" width="118" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <rect x="16" y="122" width="118" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <rect x="16" y="136" width="104" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <rect x="16" y="160" width="118" height="6" rx="3" style="fill:var(--muted);opacity:.55"/>
+            <path d="M166 8 L178 8 L178 182 L166 182 M178 95 L190 95" style="fill:none;stroke:var(--e);stroke-width:2"/>
+            <text class="m" x="198" y="100" style="fill:var(--e)">exactly 1 page</text>
+          </g>
+          <g transform="translate(560,58)">
+            <rect x="0" y="0" width="440" height="40" rx="10" style="fill:var(--panel);stroke:var(--line)"/>
+            <text class="m mut" x="16" y="26">compile → count pages → shed one item → recompile</text>
+            <rect x="0" y="58" width="440" height="40" rx="10" style="fill:var(--panel);stroke:var(--line)"/>
+            <text class="m mut" x="16" y="84">career-page watcher → LLM fit-score → daily 8am sweep</text>
+            <rect x="0" y="116" width="216" height="40" rx="10" style="fill:color-mix(in srgb,var(--e) 16%,var(--panel));stroke:var(--e)"/>
+            <text class="txt" x="18" y="142">98%-metric bullets in</text>
+          </g>
+        </svg></div>
         <p>Personal job-search platform <b>co-built with my own Claude Code harness</b>: an addressable accomplishment bank, JD-tailored generation with a <b>measured page-fit guarantee</b> (compile → count pages → adjust → recompile), LaTeX→PDF in a container Lambda, and a discovery engine that watches company career pages via first-party ATS APIs and LLM-scores every new posting daily.</p>
         <div class="chips"><span class="chip">AWS Lambda</span><span class="chip">LaTeX</span><span class="chip">React</span><span class="chip">LLM scoring</span></div>
       </div>
