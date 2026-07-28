@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashis Gajula — AI Engineer · Agentic LLM Systems</title>
+<meta name="description" content="AI Engineer building production agentic LLM systems — multi-agent harnesses, evaluation & red-teaming pipelines, RAG, and MCP tool integrations on AWS.">
+<style>
+  :root{
+    --bg:#0b0e14; --panel:#121722; --panel2:#0f141d; --line:#232b3a;
+    --text:#e8ecf3; --muted:#9aa7ba; --dim:#6b7789;
+    --accent:#7c9eff; --accent2:#5eead4; --gold:#f5c96b;
+    --radius:14px; --maxw:1020px;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f6f8fb; --panel:#ffffff; --panel2:#eef2f8; --line:#dde4ee;
+           --text:#141a24; --muted:#4a5568; --dim:#8593a6;
+           --accent:#3b63d8; --accent2:#0f9e8a; --gold:#b57d1e; }
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text);
+    font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 22px}
+
+  /* built-with banner */
+  .builtwith{
+    background:linear-gradient(90deg, rgba(124,158,255,.14), rgba(94,234,212,.10));
+    border-bottom:1px solid var(--line); font-size:14px; color:var(--muted);
+  }
+  .builtwith .wrap{display:flex; gap:10px; align-items:center; padding:9px 22px; flex-wrap:wrap}
+  .builtwith b{color:var(--text)}
+  .builtwith .spark{color:var(--gold)}
+
+  header{padding:64px 0 34px}
+  .kicker{letter-spacing:.16em; text-transform:uppercase; font-size:12px; color:var(--accent2); font-weight:700}
+  h1{font-size:clamp(34px,6vw,52px); line-height:1.08; margin:10px 0 6px; font-weight:800}
+  .role{font-size:clamp(18px,2.6vw,22px); color:var(--muted); font-weight:500}
+  .role b{color:var(--text); font-weight:700}
+  .sub{margin-top:14px; color:var(--muted); max-width:760px}
+  .links{display:flex; gap:10px; margin-top:22px; flex-wrap:wrap}
+  .btn{
+    display:inline-flex; align-items:center; gap:8px; padding:9px 16px; border-radius:10px;
+    border:1px solid var(--line); background:var(--panel); color:var(--text); font-weight:600; font-size:14.5px;
+  }
+  .btn:hover{border-color:var(--accent); text-decoration:none}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{filter:brightness(1.08)}
+
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px; margin:30px 0 8px}
+  .stat{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 14px}
+  .stat .num{display:block; font-size:26px; font-weight:800; color:var(--accent)}
+  .stat .num em{font-style:normal; color:var(--accent2)}
+  .stat .label{font-size:13.5px; color:var(--muted)}
+
+  section{padding:34px 0 6px}
+  h2{
+    font-size:13px; letter-spacing:.18em; text-transform:uppercase; color:var(--dim);
+    font-weight:800; margin-bottom:18px; display:flex; align-items:center; gap:12px;
+  }
+  h2::after{content:""; height:1px; background:var(--line); flex:1}
+  .lead{color:var(--muted); max-width:820px; margin-bottom:20px}
+  .lead b{color:var(--text)}
+
+  .cards{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:14px}
+  .card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:20px; display:flex; flex-direction:column; gap:10px;
+  }
+  .card.flag{border-color:color-mix(in srgb, var(--accent) 45%, var(--line))}
+  .card .top{display:flex; align-items:center; gap:10px}
+  .card .ico{font-size:20px}
+  .card h3{font-size:17px; font-weight:750}
+  .card .badge{
+    margin-left:auto; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    padding:3px 9px; border-radius:99px; border:1px solid var(--line); color:var(--muted); white-space:nowrap;
+  }
+  .badge.pub{color:var(--accent2); border-color:color-mix(in srgb, var(--accent2) 50%, var(--line))}
+  .badge.prod{color:var(--gold); border-color:color-mix(in srgb, var(--gold) 50%, var(--line))}
+  .card p{font-size:14.5px; color:var(--muted)}
+  .card p b{color:var(--text)}
+  .chips{display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; padding-top:6px}
+  .chip{font-size:12px; padding:3px 9px; border-radius:99px; background:var(--panel2); border:1px solid var(--line); color:var(--muted)}
+  .card .cta{font-size:14px; font-weight:600}
+
+  .cols{display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:14px}
+  .col{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px}
+  .col h4{font-size:13px; letter-spacing:.08em; text-transform:uppercase; color:var(--accent2); margin-bottom:10px}
+  .col ul{list-style:none}
+  .col li{font-size:14px; color:var(--muted); padding:3.5px 0; border-bottom:1px dashed var(--line)}
+  .col li:last-child{border-bottom:none}
+  .col li b{color:var(--text); font-weight:600}
+
+  .xp{display:flex; flex-direction:column; gap:0}
+  .row{
+    display:grid; grid-template-columns:170px 1fr; gap:16px; padding:14px 4px;
+    border-bottom:1px solid var(--line); align-items:baseline;
+  }
+  .row:last-child{border-bottom:none}
+  .when{font-size:13px; color:var(--dim); font-variant-numeric:tabular-nums}
+  .what b{font-weight:700}
+  .what span{color:var(--muted); font-size:14.5px; display:block}
+  @media (max-width:620px){ .row{grid-template-columns:1fr; gap:2px} }
+
+  .callout{
+    background:linear-gradient(120deg, rgba(124,158,255,.10), rgba(94,234,212,.08));
+    border:1px solid var(--line); border-radius:var(--radius); padding:18px 20px; margin-top:16px;
+    font-size:15px; color:var(--muted);
+  }
+  .callout b{color:var(--text)}
+
+  footer{margin-top:40px; border-top:1px solid var(--line); padding:26px 0 42px; color:var(--dim); font-size:13.5px}
+  footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<div class="builtwith">
+  <div class="wrap">
+    <span class="spark">⚡</span>
+    <span><b>Built with Claude Code.</b> This site was designed and shipped by the same agentic tooling featured below — practicing what the projects preach.</span>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Ashis Gajula · Dallas–Fort Worth, TX · open to New York City</div>
+    <h1>AI Engineer.<br>Production agentic LLM systems.</h1>
+    <p class="role">I build <b>agent harnesses</b>, <b>evaluation &amp; red-teaming pipelines</b>, and <b>multi-agent systems</b> — and ship them to real users on AWS.</p>
+    <p class="sub">Currently an AI Engineer at State Farm, where the conversational quoting agent I help build and evaluate is live in production. After hours I run a 24/7 autonomous multi-agent engineering system built on Claude Code.</p>
+    <div class="links">
+      <a class="btn primary" href="mailto:ashis.gajula11@gmail.com">✉️ ashis.gajula11@gmail.com</a>
+      <a class="btn" href="https://github.com/svag2003" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/sri-gajula/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://svag2003.github.io/visual-artifacts/" target="_blank" rel="noopener">Live plugin demo</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="num">98<em>%</em></span><span class="label">pass rate across 5,000+ pen-test &amp; red-team evals gating a production agent</span></div>
+      <div class="stat"><span class="num">24/7</span><span class="label">autonomous multi-agent engineering system, built on Claude Code</span></div>
+      <div class="stat"><span class="num">3<em>+</em> yrs</span><span class="label">professional engineering — AI, full-stack, data — on AWS</span></div>
+      <div class="stat"><span class="num">1</span><span class="label">public Claude Code plugin (MIT), installable from the marketplace</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="claude-code">
+    <h2>Work built on Claude Code</h2>
+    <p class="lead">I don't just use coding agents — I <b>engineer the harnesses around them</b>: memory, affordances, safety gates, and orchestration that let agents do long-horizon work without a human in the loop.</p>
+    <div class="cards">
+      <div class="card flag">
+        <div class="top"><span class="ico">🤖</span><h3>Autonomous Multi-Agent Engineering System</h3><span class="badge">private</span></div>
+        <p>A 24/7 harness where an <b>orchestrator routes work to specialist subagents</b> through a planner → generator → evaluator pipeline: agents plan, code, review, and open merge requests unattended.</p>
+        <p><b>Affordances:</b> persistent file-based memory, custom skills &amp; subagent definitions, MCP tool integrations — a fresh agent rehydrates full project context in seconds.
+           <b>Safety:</b> a command-gating hook classifies every shell command before execution (safe / blocked / LLM-graded when ambiguous); a decision panel resolves forks autonomously at ≥70% confidence and escalates to a human below it.</p>
+        <div class="chips"><span class="chip">Claude Code</span><span class="chip">MCP</span><span class="chip">Python</span><span class="chip">multi-agent orchestration</span><span class="chip">agent memory</span></div>
+        <span class="cta">Architecture &amp; code walkthrough available on request.</span>
+      </div>
+
+      <div class="card">
+        <div class="top"><span class="ico">🎨</span><h3>Visual Artifacts — Claude Code plugin</h3><span class="badge pub">public · MIT</span></div>
+        <p>A published plugin that turns any codebase or idea into a <b>self-contained interactive HTML explainer</b> — switchable views, auto-themed diagrams, readable by humans and agents alike.</p>
+        <p>Installable via the Claude Code plugin marketplace.</p>
+        <div class="chips"><span class="chip">plugin</span><span class="chip">skills</span><span class="chip">Mermaid</span><span class="chip">design systems</span></div>
+        <span class="cta"><a href="https://github.com/svag2003/visual-artifacts" target="_blank" rel="noopener">github.com/svag2003/visual-artifacts</a> · <a href="https://svag2003.github.io/visual-artifacts/" target="_blank" rel="noopener">live demo</a></span>
+      </div>
+
+      <div class="card">
+        <div class="top"><span class="ico">📄</span><h3>Resume Optimizer — personal AI job platform</h3><span class="badge">private</span></div>
+        <p>A single-user platform, <b>co-built with my own Claude Code harness</b>: an accomplishment bank, JD-tailored resume generation with a measured page-fit guarantee (compile → count pages → adjust), LaTeX → PDF in a container Lambda, and a job-discovery engine that watches company career pages via first-party ATS APIs and fit-scores new postings daily.</p>
+        <div class="chips"><span class="chip">AWS Lambda</span><span class="chip">serverless</span><span class="chip">LaTeX</span><span class="chip">LLM scoring</span><span class="chip">React</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="production">
+    <h2>Production AI at work</h2>
+    <div class="cards">
+      <div class="card flag">
+        <div class="top"><span class="ico">🛡️</span><h3>Agent Evaluation &amp; Red-Teaming Platform — State Farm</h3><span class="badge prod">in production</span></div>
+        <p>Architected the <b>pre-deployment evaluation and red-teaming pipeline</b> (promptfoo on AWS Lambda) that gates production releases of a conversational auto-insurance quoting agent on Amazon Bedrock AgentCore — with <b>LLM-as-a-judge scoring via Claude Sonnet 4.6</b> and adversarial suites paired with Bedrock Guardrails.</p>
+        <p>Drove the agent to a <b>98% pass rate across 5,000+ unique pen-test and red-team cases</b> — the quality bar for release. The agent is live today, serving customers end-to-end. Also built the RAG layer (Bedrock Knowledge Base · Titan Text Embeddings v2 · OpenSearch Serverless) and integrated the production quoting API as <b>MCP tools via AgentCore Gateway</b>.</p>
+        <div class="chips"><span class="chip">Bedrock AgentCore</span><span class="chip">promptfoo</span><span class="chip">LLM-as-a-Judge</span><span class="chip">red-teaming</span><span class="chip">RAG</span><span class="chip">MCP</span><span class="chip">Strands Agents</span></div>
+      </div>
+
+      <div class="card">
+        <div class="top"><span class="ico">🏗️</span><h3>Earlier agentic &amp; platform work</h3></div>
+        <p><b>Verizon:</b> built an agentic log-investigation platform that cut investigation time by 75% — procedural filtering from 10,000+ log lines to a relevant subset, LLM reasoning with RAG over Pinecone, fully serverless on AWS.</p>
+        <p><b>Genda (AI learning platform):</b> RAG chatbot tutor, model-agnostic multi-LLM architecture (chain-of-thought, dynamic model switching), scaled from 1,000 to 100,000 students.</p>
+        <p><b>Info2PySpark:</b> an LLM-driven Informatica → PySpark conversion framework with built-in validation. <b>GymBud:</b> an AI fitness companion with agentic chat on serverless AWS.</p>
+        <div class="chips"><span class="chip">RAG</span><span class="chip">Pinecone</span><span class="chip">multi-LLM</span><span class="chip">serverless AWS</span><span class="chip">PySpark</span></div>
+      </div>
+    </div>
+    <div class="callout"><b>The through-line:</b> harness design, agent affordances, and rigorous evaluation aren't three disciplines — they're one. Capability you can't evaluate is capability you can't ship.</div>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="cols">
+      <div class="col">
+        <h4>Agentic AI &amp; LLM systems</h4>
+        <ul>
+          <li><b>MCP</b> (Model Context Protocol)</li>
+          <li><b>Claude Code</b> — skills, subagents, hooks, plugins</li>
+          <li>Multi-agent orchestration</li>
+          <li>Bedrock AgentCore (Runtime &amp; Gateway)</li>
+          <li>promptfoo · LLM-as-a-Judge evaluation</li>
+          <li>AI red-teaming · guardrails</li>
+          <li>RAG · prompt &amp; context engineering</li>
+          <li>Strands Agents</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Languages &amp; core</h4>
+        <ul>
+          <li><b>Python</b> · SQL · TypeScript/JavaScript</li>
+          <li>Java · C/C++</li>
+          <li>React · Node.js · GraphQL</li>
+          <li>Pandas · Scikit-learn · Databricks</li>
+          <li>Docker · Git / GitLab / GitHub</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Cloud (AWS-first)</h4>
+        <ul>
+          <li><b>Amazon Bedrock</b> · Knowledge Bases · Guardrails</li>
+          <li>Lambda · ECR · S3 · CloudFront · EventBridge</li>
+          <li>OpenSearch Serverless · Titan Embeddings</li>
+          <li>RDS/PostgreSQL · DynamoDB · Pinecone</li>
+          <li>Azure &amp; OCI (certified)</li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Certifications</h4>
+        <ul>
+          <li><b>Anthropic Claude Certified</b> — in progress</li>
+          <li>AWS Solutions Architect Associate</li>
+          <li>OCI GenAI Professional</li>
+          <li>OCI Vector Search Professional</li>
+          <li>OCI AI/ML Foundations · Azure AZ-900</li>
+          <li>AWS Cloud Practitioner</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="xp">
+      <div class="row"><span class="when">Jan 2026 — present</span><span class="what"><b>AI Engineer · State Farm</b><span>Evaluation &amp; red-teaming platform gating a production conversational agent on Bedrock AgentCore.</span></span></div>
+      <div class="row"><span class="when">Aug 2023 — Dec 2025</span><span class="what"><b>Data &amp; Full-Stack Engineer · Verizon</b><span>Agentic log-investigation platform (−75% investigation time), GraphQL APIs, FWA firmware, serverless AWS.</span></span></div>
+      <div class="row"><span class="when">Jun 2024 — Dec 2025</span><span class="what"><b>Data &amp; Full-Stack Engineer · Genda</b><span>RAG tutor, multi-LLM architecture, Databricks lakehouse, scaled 1k → 100k students.</span></span></div>
+      <div class="row"><span class="when">2022 — 2023</span><span class="what"><b>Software Engineer Intern · State Farm</b><span>AWS web tooling and REST/SQL services.</span></span></div>
+      <div class="row"><span class="when">May 2025</span><span class="what"><b>BS Computer Science · University of Texas at Dallas</b></span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Ashis Gajula · US Permanent Resident</span>
+    <span>⚡ Designed &amp; shipped with <b>Claude Code</b> · updated July 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
